@@ -1,0 +1,45 @@
+{
+  "name": "nexus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXUS — Local-first personal digital workspace with persistent SQLite and filesystem storage",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch dist/server/index.js",
+    "build:client": "vite build --configLoader runner",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:client && npm run build:server",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test:api": "vitest run tests/api --configLoader runner",
+    "test:e2e": "playwright test",
+    "test": "npm run test:api && npm run test:e2e"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "dompurify": "^3.2.4",
+    "express": "^4.21.2",
+    "lucide-react": "^0.475.0",
+    "marked": "^15.0.7",
+    "multer": "^1.4.5-lts.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/adm-zip": "^0.5.7",
+    "@types/dompurify": "^3.2.0",
+    "@types/express": "^5.0.0",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
+  }
+}
